@@ -253,7 +253,8 @@ a:hover {
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  /* minmax(0, 1fr): セルの中身で列幅が広がらないようにする */
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.25rem;
   /* Reduce gap to prevent overflow */
 }
@@ -277,6 +278,11 @@ a:hover {
   align-items: center;
   justify-content: flex-start;
   padding: 0.25rem;
+  /* aspect-ratio と中身の高さで幅が押し広げられるのを防ぐ */
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .calendar-day.has-post {
@@ -285,6 +291,9 @@ a:hover {
   border-color: #c7d2fe;
   /* Indigo 200 */
   color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .calendar-day.has-post:hover {
@@ -297,29 +306,6 @@ a:hover {
   color: white;
 }
 
-.calendar-day-posts {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 2px;
-}
-
-.calendar-post-link {
-  display: block;
-  width: 6px;
-  height: 6px;
-  background-color: var(--primary);
-  border-radius: 50%;
-  text-indent: -9999px;
-  /* Hide the bullet character text */
-  overflow: hidden;
-  margin: 0 1px;
-}
-
-.calendar-day.has-post:hover .calendar-post-link {
-  background-color: white;
-}
 
 /* Recent Posts Specifics */
 .recent-post-item {

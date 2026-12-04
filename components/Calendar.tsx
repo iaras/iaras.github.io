@@ -103,30 +103,26 @@ export default function Calendar({ posts }: CalendarProps) {
             return <div key={`empty-${index}`} className="calendar-day empty" />
           }
 
-          const hasPosts = hasPost(day)
+          if (!hasPost(day)) {
+            return (
+              <div key={day} className="calendar-day">
+                <span className="calendar-day-number">{day}</span>
+              </div>
+            )
+          }
+
+          // 記事がある日はマス全体をその日の記事へのリンクにする
           const postsForDay = getPostsForDay(day)
 
           return (
-            <div
+            <Link
               key={day}
-              className={`calendar-day ${hasPosts ? 'has-post' : ''}`}
+              href={`/posts/${postsForDay[0].slug}`}
+              className="calendar-day has-post"
+              title={postsForDay.map(post => post.title).join('\n')}
             >
               <span className="calendar-day-number">{day}</span>
-              {hasPosts && (
-                <div className="calendar-day-posts">
-                  {postsForDay.map(post => (
-                    <Link
-                      key={post.slug}
-                      href={`/posts/${post.slug}`}
-                      className="calendar-post-link"
-                      title={post.title}
-                    >
-                      •
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            </Link>
           )
         })}
       </div>
